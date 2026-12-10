@@ -43,6 +43,7 @@ jobs:
             --exclude-glob "*.zip" \
             --exclude-glob "scratch/**" \
             --exclude-glob "uploads/**" \
+            --exclude-glob "config/db_hostinger.php" \
             --exclude-glob "secretaire/backups/**" \
             --exclude-glob "securite/backups/**" \
             ./ /home/u705207669/domains/feebtpsarl.com/public_html/
