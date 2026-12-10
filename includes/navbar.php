@@ -43,6 +43,12 @@ $siteLogo = getVisualInfo($identityVisuals, 'site_logo', 'images/logo.png', 'cen
 						<span>Nos Chantiers</span>
 					</a>
 				</li>
+				<li class="nav-item">
+					<a href="galerie.php" class="nav-link nav-link-clean <?= $currentPage === 'galerie.php' ? 'active' : '' ?>">
+						<i class="fa fa-images nav-icon-dynamic"></i>
+						<span>Galerie</span>
+					</a>
+				</li>
 				<li class="nav-item dropdown">
 					<a class="nav-link nav-link-clean dropdown-toggle" href="#" id="navbarDropdownTools" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 						<i class="fa fa-magic nav-icon-dynamic"></i>

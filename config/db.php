@@ -26,18 +26,29 @@ define('ADMIN_EMAIL', 'contact@feebtp-sarl.com');
 // ====================================================================
 
 // --- VOS IDENTIFIANTS HOSTINGER (À RENSEIGNER LORS DU DÉPLOIEMENT) ---
-// Sur Hostinger hPanel > Bases de données MySQL :
-define('HOSTINGER_DB_HOST', 'localhost');                    // En général 'localhost' sur Hostinger
-define('HOSTINGER_DB_NAME', 'u123456789_feebtp');            // Nom de votre base créée sur Hostinger
-define('HOSTINGER_DB_USER', 'u123456789_feebtp');            // Nom d'utilisateur MySQL Hostinger
-define('HOSTINGER_DB_PASS', 'VOTRE_MOT_DE_PASSE_HOSTINGER'); // Mot de passe MySQL Hostinger
+if (file_exists(__DIR__ . '/db_hostinger.php')) {
+    require_once __DIR__ . '/db_hostinger.php';
+}
+
+if (!defined('HOSTINGER_DB_HOST')) define('HOSTINGER_DB_HOST', 'localhost');
+if (!defined('HOSTINGER_DB_NAME')) define('HOSTINGER_DB_NAME', 'u123456789_feebtp');
+if (!defined('HOSTINGER_DB_USER')) define('HOSTINGER_DB_USER', 'u123456789_feebtp');
+if (!defined('HOSTINGER_DB_PASS')) define('HOSTINGER_DB_PASS', '');
 
 // Détection automatique de l'environnement (Local vs En Ligne)
 $http_host = $_SERVER['HTTP_HOST'] ?? '';
+$is_hostinger = (
+    strpos($http_host, 'feebtpsarl.com') !== false ||
+    strpos($http_host, 'hostingersite.com') !== false ||
+    (PHP_OS_FAMILY !== 'Windows' && !file_exists('C:/xampp') && strpos($http_host, 'free.nf') === false)
+);
+
 $is_local = (
-    strpos($http_host, 'localhost') !== false ||
-    strpos($http_host, '127.0.0.1') !== false ||
-    (file_exists('C:/xampp') && PHP_OS_FAMILY === 'Windows')
+    !$is_hostinger && (
+        strpos($http_host, 'localhost') !== false ||
+        strpos($http_host, '127.0.0.1') !== false ||
+        (file_exists('C:/xampp') && PHP_OS_FAMILY === 'Windows')
+    )
 );
 
 $is_infinityfree = (
