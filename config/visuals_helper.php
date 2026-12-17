@@ -176,6 +176,17 @@ function initPageVisualsTable($pdo, $forceSync = false) {
             ],
             [
                 'page_slug' => 'home',
+                'section_key' => 'partner_somora',
+                'section_name' => "Section Partenaires & Filiales du Groupe",
+                'title' => "Logo Partenaire 4 : SOMORA Sarl",
+                'description' => "Logo et visuel de SOMORA Sarl (Design, décoration intérieure, aménagement & menuiserie bois, inox, fer, aluminium).",
+                'image_url' => 'images/partenaires/logo-somora.jpg',
+                'default_url' => 'images/partenaires/logo-somora.jpg',
+                'focal_point' => 'center center',
+                'sort_order' => 54
+            ],
+            [
+                'page_slug' => 'home',
                 'section_key' => 'showcase_card_1',
                 'section_name' => "Section B.2 : Résultats Concrets Livrés (Clés en Main)",
                 'title' => "Projet Livré 1 : Villa Duplex Contemporaine R+1 (Foréké-Dschang)",

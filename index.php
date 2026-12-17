@@ -47,6 +47,7 @@ $showcase3 = getVisualInfo($homeVisuals, 'showcase_card_3', 'images/IMG-20261015
 $partnerFeeSecurity = getVisualInfo($homeVisuals, 'partner_fee_security', 'images/partenaires/logo-fee-security.jpg', 'center center');
 $partnerIagc = getVisualInfo($homeVisuals, 'partner_iagc', 'images/partenaires/logo-iagc.jpg', 'center center');
 $partnerFkeSmart = getVisualInfo($homeVisuals, 'partner_fke_smart', 'images/partenaires/logo-fke-smart.jpg', 'center center');
+$partnerSomora = getVisualInfo($homeVisuals, 'partner_somora', 'images/partenaires/logo-somora.jpg', 'center center');
 $siteWhatsApp = preg_replace('/[^0-9]/', '', (string)getSetting('site_whatsapp', '237691006431'));
 if (empty($siteWhatsApp)) $siteWhatsApp = '237691006431';
 ?>
@@ -429,10 +430,10 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237691006431';
 			</div>
 		</div>
 
-		<!-- Grille des 3 Partenaires Clés -->
+		<!-- Grille des 4 Partenaires Clés -->
 		<div class="row align-items-stretch">
 			<!-- Partenaire 1 : FEE SECURITY -->
-			<div class="col-lg-4 col-md-6 d-flex ftco-animate mb-4 mb-lg-0">
+			<div class="col-lg-6 col-md-6 d-flex ftco-animate mb-4">
 				<div class="fee-partner-card w-100" style="background: #ffffff; border-radius: 16px; border: 1px solid rgba(226, 232, 240, 0.9); box-shadow: 0 10px 30px rgba(0,0,0,0.18); display: flex; flex-direction: column; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;">
 					<!-- En-tête Logo Officiel -->
 					<div class="fee-partner-logo-wrap" style="height: 160px; background: #ffffff; border-bottom: 2px solid #f1f5f9; display: flex; align-items: center; justify-content: center; padding: 20px; position: relative;">
@@ -486,7 +487,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237691006431';
 			</div>
 
 			<!-- Partenaire 2 : IAGC (Institut Africain du Génie Civil) -->
-			<div class="col-lg-4 col-md-6 d-flex ftco-animate mb-4 mb-lg-0">
+			<div class="col-lg-6 col-md-6 d-flex ftco-animate mb-4">
 				<div class="fee-partner-card w-100" style="background: #ffffff; border-radius: 16px; border: 1px solid rgba(226, 232, 240, 0.9); box-shadow: 0 10px 30px rgba(0,0,0,0.18); display: flex; flex-direction: column; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;">
 					<!-- En-tête Logo Officiel -->
 					<div class="fee-partner-logo-wrap" style="height: 160px; background: #ffffff; border-bottom: 2px solid #f1f5f9; display: flex; align-items: center; justify-content: center; padding: 20px; position: relative;">
@@ -540,7 +541,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237691006431';
 			</div>
 
 			<!-- Partenaire 3 : AUTO-ÉCOLE FKE SMART -->
-			<div class="col-lg-4 col-md-6 d-flex ftco-animate mb-4 mb-lg-0">
+			<div class="col-lg-6 col-md-6 d-flex ftco-animate mb-4">
 				<div class="fee-partner-card w-100" style="background: #ffffff; border-radius: 16px; border: 1px solid rgba(226, 232, 240, 0.9); box-shadow: 0 10px 30px rgba(0,0,0,0.18); display: flex; flex-direction: column; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;">
 					<!-- En-tête Logo Officiel -->
 					<div class="fee-partner-logo-wrap" style="height: 160px; background: #ffffff; border-bottom: 2px solid #f1f5f9; display: flex; align-items: center; justify-content: center; padding: 20px; position: relative;">
@@ -588,6 +589,60 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237691006431';
 						   class="btn btn-block font-weight-bold text-white py-2 shadow-sm" 
 						   style="background: linear-gradient(135deg, #15803d 0%, #16a34a 100%); border-radius: 10px; font-size: 13px;">
 							<i class="fab fa-whatsapp mr-1"></i> Inscription Auto-École
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- Partenaire 4 : SOMORA Sarl -->
+			<div class="col-lg-6 col-md-6 d-flex ftco-animate mb-4">
+				<div class="fee-partner-card w-100" style="background: #ffffff; border-radius: 16px; border: 1px solid rgba(226, 232, 240, 0.9); box-shadow: 0 10px 30px rgba(0,0,0,0.18); display: flex; flex-direction: column; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+					<!-- En-tête Logo Officiel -->
+					<div class="fee-partner-logo-wrap" style="height: 160px; background: #0f172a; border-bottom: 2px solid #f1f5f9; display: flex; align-items: center; justify-content: center; padding: 0; position: relative; overflow: hidden;">
+						<span class="badge px-3 py-1 shadow-sm font-weight-bold text-white" style="position: absolute; top: 12px; right: 12px; z-index: 2; font-size: 11px; background: #b45309; border-radius: 6px;">
+							<i class="fa fa-couch mr-1"></i> Design &amp; Aménagement
+						</span>
+						<img src="<?= htmlspecialchars($partnerSomora['url']) ?>" 
+						     alt="Logo Officiel SOMORA Sarl" 
+						     style="width: 100%; height: 100%; object-fit: cover; object-position: <?= htmlspecialchars($partnerSomora['focal_point']) ?>;"
+						     onerror="this.onerror=null; this.src='images/logo.png';">
+					</div>
+
+					<!-- Corps descriptif -->
+					<div class="p-4 d-flex flex-column justify-content-between flex-grow-1" style="background: #ffffff;">
+						<div>
+							<div class="d-flex align-items-center mb-1">
+								<h3 class="font-weight-bold mb-0 text-dark" style="font-size: 1.35rem; color: #0c2e60;">SOMORA SARL</h3>
+							</div>
+							<div class="font-italic font-weight-bold mb-3" style="color: #b45309; font-size: 0.92rem;">
+								« La qualité, la finesse et la précision du bois, inox, fer et aluminium au service du client »
+							</div>
+							<p class="text-muted small mb-3" style="font-size: 13px; line-height: 1.6;">
+								Spécialiste du design, de la décoration intérieure et de l'aménagement sur mesure, SOMORA Sarl sublime vos espaces de vie et professionnels grâce à une maîtrise artisanale et industrielle des matériaux nobles.
+							</p>
+
+							<!-- Puces techniques d'expertise -->
+							<ul class="list-unstyled mb-4" style="font-size: 12.5px; color: #334155;">
+								<li class="mb-2 d-flex align-items-center">
+									<i class="fa fa-check-circle mr-2 text-warning" style="font-size: 14px;"></i>
+									<span><strong>Décoration intérieure &amp; agencement</strong> : habillages muraux, meubles TV &amp; éclairage LED</span>
+								</li>
+								<li class="mb-2 d-flex align-items-center">
+									<i class="fa fa-check-circle mr-2 text-warning" style="font-size: 14px;"></i>
+									<span><strong>Menuiserie sur mesure</strong> en bois, inox, fer forgé et aluminium</span>
+								</li>
+								<li class="mb-2 d-flex align-items-center">
+									<i class="fa fa-check-circle mr-2 text-warning" style="font-size: 14px;"></i>
+									<span><strong>Aménagements clés en main</strong> pour villas, bureaux, hôtels et commerces</span>
+								</li>
+							</ul>
+						</div>
+
+						<a href="https://wa.me/<?= htmlspecialchars($siteWhatsApp) ?>?text=Bonjour%20SOMORA%20Sarl,%20je%20souhaite%20des%20informations%20pour%20un%20projet%20de%20d%C3%A9coration%20int%C3%A9rieure%20et%20d%27am%C3%A9nagement." 
+						   target="_blank" rel="noopener" 
+						   class="btn btn-block font-weight-bold text-white py-2 shadow-sm" 
+						   style="background: linear-gradient(135deg, #92400e 0%, #b45309 100%); border-radius: 10px; font-size: 13px;">
+							<i class="fab fa-whatsapp mr-1"></i> Contacter SOMORA Sarl
 						</a>
 					</div>
 				</div>

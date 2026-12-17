@@ -81,6 +81,24 @@ function initWorksiteGalleryTable(PDO $pdo, array $featuredSeed = []): void {
                 if (!file_exists(__DIR__ . '/../' . $rel)) continue;
                 $insBtp->execute([$rel, $entry[1], $entry[2], $entry[3], $entry[4], $ord++]);
             }
+        } else {
+            // Synchronisation incrémentale des vidéos de forage ajoutées après l'import initial
+            $forageUrls = [
+                'photo_btp/VID-20261026-WA0029.mp4',
+                'photo_btp/VID-20261026-WA0030.mp4',
+                'photo_btp/VID-20261026-WA0033.mp4',
+                'photo_btp/VID-20261026-WA0035.mp4',
+            ];
+            $chkForage = (int)$pdo->query("SELECT COUNT(*) FROM worksite_gallery WHERE category = 'Forage & Hydraulique'")->fetchColumn();
+            if ($chkForage === 0) {
+                $insForage = $pdo->prepare("INSERT INTO worksite_gallery (image_url, media_type, title, category, description, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, 1)");
+                $fOrd = 1;
+                foreach (getPhotoBtpCatalog() as $entry) {
+                    $rel = 'photo_btp/' . $entry[0];
+                    if (!in_array($rel, $forageUrls, true) || !file_exists(__DIR__ . '/../' . $rel)) continue;
+                    $insForage->execute([$rel, $entry[1], $entry[2], $entry[3], $entry[4], $fOrd++]);
+                }
+            }
         }
 
         $initialized = true;
@@ -110,6 +128,7 @@ function getWorksiteGallery(PDO $pdo, array $featuredSeed = [], bool $onlyActive
 
 function getWorksiteGalleryCategories(): array {
     return [
+        'Forage & Hydraulique',
         'Immeubles & R+',
         'Duplex & Villas',
         'Dalles & Coffrage',
@@ -130,6 +149,10 @@ function getWorksiteGalleryCategories(): array {
 
 function getPhotoBtpCatalog(): array {
     return [
+        ['VID-20261026-WA0029.mp4', 'video', 'Chantier Forage d\'Eau — Jaillissement Haute Pression', 'Forage & Hydraulique', 'Opération de forage hydraulique par camion foreur avec jaillissement d\'eau artésienne sous haute pression.'],
+        ['VID-20261026-WA0030.mp4', 'video', 'Chantier Forage d\'Eau — Essai de Débit & Captage', 'Forage & Hydraulique', 'Test de débit et mise en production d\'un forage d\'eau potable sur chantier avec colonne bleue.'],
+        ['VID-20261026-WA0033.mp4', 'video', 'Chantier Forage Nocturne — Atelier Grande Profondeur', 'Forage & Hydraulique', 'Intervention continue de nuit sous projecteurs avec foreuse hydraulique pour atteinte de nappe profonde.'],
+        ['VID-20261026-WA0035.mp4', 'video', 'Chantier Forage Rocheux — Contrôle Technique Foreur', 'Forage & Hydraulique', 'Forage à l\'air comprimé en terrain rocheux avec évacuation des déblais et supervision technique sur site.'],
         ['01_Post.jpg', 'image', 'Immeuble Hôtel R+5 (Vue 3D Perspective)', 'Immeubles & R+', 'Conception architecturale 3D d\'un complexe hôtelier R+5 avec balcons végétalisés et parking.'],
         ['02.jpg', 'image', 'Immeuble Hôtel R+5 (Façade Principale 3D)', 'Immeubles & R+', 'Façade principale d\'immeuble R+5 avec parement bois, éclairage LED et entrée vitrée.'],
         ['02_Post.jpg', 'image', 'Immeuble Hôtel R+5 (Vue Latérale 3D)', 'Immeubles & R+', 'Perspective latérale R+5 mettant en valeur les balcons vitrés et l\'habillage contemporain.'],
