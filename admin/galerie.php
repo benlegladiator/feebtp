@@ -1,10 +1,13 @@
 <?php
 require_once __DIR__ . '/auth_check.php';
+require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/gallery_helper.php';
 
+$pdo = getDBConnection();
 initWorksiteGalleryTable($pdo);
 
-$adminPageTitle = "Galerie Photos Extensible des Chantiers";
+$adminTitle = "Galerie Chantiers (Photos & Vidéos)";
+$adminPageTitle = $adminTitle;
 $adminCurrentPage = 'galerie';
 $success = '';
 $error = '';

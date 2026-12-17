@@ -462,7 +462,8 @@ function initPageVisualsTable($pdo, $forceSync = false) {
                 if ($curr) {
                     $currImg = ltrim(preg_replace('/\?.*$/', '', $curr['image_url']), '/');
                     $fullP = __DIR__ . '/../' . $currImg;
-                    if (empty($currImg) || !file_exists($fullP) || ($d['section_key'] === 'about_photo' && $currImg === 'images/about.jpg')) {
+                    $existsOnDisk = (function_exists('resolveMediaDiskPath') && resolveMediaDiskPath($curr['image_url']) !== null) || file_exists($fullP);
+                    if (empty($currImg) || !$existsOnDisk || ($d['section_key'] === 'about_photo' && $currImg === 'images/about.jpg')) {
                         $stmtUpImg->execute([$d['default_url'], $d['focal_point'], $d['page_slug'], $d['section_key']]);
                     }
                 }
@@ -530,17 +531,39 @@ function getPageVisuals($pdo, $pageSlug) {
  */
 function getVisualInfo($pageVisuals, $sectionKey, $defaultUrl = '', $defaultFocal = 'center top') {
     if (isset($pageVisuals[$sectionKey]) && !empty($pageVisuals[$sectionKey]['image_url'])) {
-        $rawUrl = $pageVisuals[$sectionKey]['image_url'];
-        $cleanUrl = preg_replace('/\?.*$/', '', $rawUrl);
-        $fullPath = __DIR__ . '/../' . ltrim($cleanUrl, '/');
-        $ver = file_exists($fullPath) ? filemtime($fullPath) : (!empty($pageVisuals[$sectionKey]['updated_at']) ? strtotime($pageVisuals[$sectionKey]['updated_at']) : time());
-        
-        return [
-            'url' => $cleanUrl . '?v=' . $ver,
-            'raw_url' => $cleanUrl,
-            'focal' => $pageVisuals[$sectionKey]['focal_point'] ?: $defaultFocal,
-            'title' => $pageVisuals[$sectionKey]['title'] ?? ''
-        ];
+        $rawUrl = trim((string)$pageVisuals[$sectionKey]['image_url']);
+        $focal = $pageVisuals[$sectionKey]['focal_point'] ?: $defaultFocal;
+        $title = $pageVisuals[$sectionKey]['title'] ?? '';
+
+        // 1. Si c'est un média géré par le stockage persistant (media.php?f=...) ou un ancien upload (uploads/...)
+        if (function_exists('resolveMediaDiskPath') && (stripos($rawUrl, 'media.php?f=') !== false || stripos(ltrim($rawUrl, '/'), 'uploads/') === 0)) {
+            $diskMedia = resolveMediaDiskPath($rawUrl);
+            if ($diskMedia !== null) {
+                if (preg_match('#^/?media\.php\?f=([^&]+)#i', $rawUrl, $m)) {
+                    $rel = urldecode($m[1]);
+                } else {
+                    $rel = substr(ltrim(preg_replace('/\?.*$/', '', $rawUrl), '/'), strlen('uploads/'));
+                }
+                return [
+                    'url' => 'media.php?f=' . $rel . '&v=' . filemtime($diskMedia),
+                    'raw_url' => 'media.php?f=' . $rel,
+                    'focal' => $focal,
+                    'title' => $title
+                ];
+            }
+            // Si le fichier uploadé est absent du disque, on bascule sur l'image par défaut (jamais d'icône cassée)
+        } else {
+            $cleanUrl = preg_replace('/\?.*$/', '', $rawUrl);
+            $fullPath = __DIR__ . '/../' . ltrim($cleanUrl, '/');
+            if (file_exists($fullPath)) {
+                return [
+                    'url' => $cleanUrl . '?v=' . filemtime($fullPath),
+                    'raw_url' => $cleanUrl,
+                    'focal' => $focal,
+                    'title' => $title
+                ];
+            }
+        }
     }
     
     $cleanDefault = preg_replace('/\?.*$/', '', $defaultUrl);

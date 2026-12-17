@@ -181,7 +181,7 @@ $teamZetsa = getVisualInfo($aboutVisuals, 'team_zetsa', 'images/team/zetsa-iriss
 				<div class="staff bg-white rounded-xl shadow overflow-hidden d-flex flex-column flex-md-row align-items-stretch" style="border: 2px solid rgba(234, 88, 12, 0.2); border-radius: 20px;">
 					<!-- Espace Photo DG -->
 					<div class="col-md-5 p-0 position-relative" style="min-height: 380px;">
-						<div class="w-100 h-100" style="background-image: url('<?= htmlspecialchars($teamDg['url']) ?>'); background-size: cover; background-position: <?= htmlspecialchars($teamDg['focal']) ?>;"></div>
+						<div class="w-100 h-100" style="min-height: 380px; background-image: url('<?= htmlspecialchars($teamDg['url']) ?>'); background-size: cover; background-position: <?= htmlspecialchars($teamDg['focal']) ?>;"></div>
 						<div class="position-absolute" style="bottom: 15px; left: 15px;">
 							<span class="badge badge-warning text-dark font-weight-bold px-3 py-1 shadow-sm">
 								<i class="fa fa-star mr-1"></i> Fondateur & DG
