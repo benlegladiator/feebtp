@@ -40,7 +40,7 @@ $allServices = $stmt->fetchAll();
 				<div class="col-lg-4 col-md-6 d-flex ftco-animate mb-4">
 					<div class="card border-0 shadow-sm w-100 rounded overflow-hidden d-flex flex-column justify-content-between bg-white">
 						<div>
-							<div style="height: 240px; background-image: url('<?= htmlspecialchars($srvImg) ?>'); background-size: cover; background-position: top center; position: relative;">
+							<div style="height: 240px; background-image: url('<?= htmlspecialchars($srvImg) ?>'); background-size: cover; background-position: center center; position: relative;">
 								<div class="position-absolute" style="top: 15px; left: 15px; background: rgba(30, 34, 41,0.9); color: #fff; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px;">
 									<i class="fa <?= htmlspecialchars($srv['icon'] ?? 'fa-wrench') ?>"></i>
 								</div>

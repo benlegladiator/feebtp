@@ -1132,7 +1132,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237691006431';
 				<div class="col-md-4 d-flex ftco-animate mb-4">
 					<div class="card-wow-service w-100 d-flex flex-column justify-content-between">
 						<div>
-							<div style="height: 240px; background-image: url('<?= htmlspecialchars($srvImg) ?>'); background-size: cover; background-position: top center; position: relative;">
+							<div style="height: 240px; background-image: url('<?= htmlspecialchars($srvImg) ?>'); background-size: cover; background-position: center center; position: relative;">
 								<div class="service-icon-box position-absolute" style="top: 15px; left: 15px; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 15px rgba(234,88,12,0.4);">
 									<i class="fa <?= htmlspecialchars($srv['icon'] ?? 'fa-building') ?>"></i>
 								</div>
